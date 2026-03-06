@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* Tailwind v4 Theme Configuration 
+  These automatically generate utility classes like 'bg-smokey-black' or 'text-radical-red'
+*/
+@theme {
+    /* Syncing Tailwind breakpoints with original template */
+    --breakpoint-sm: 575px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+    --breakpoint-2xl: 1400px;
+
+    --color-smokey-black: hsl(0, 0%, 7%);
+    --color-eerie-black: hsl(0, 0%, 9%);
+    --color-radical-red: hsl(346, 100%, 58%);
+    /* ... keep your other existing colors and fonts ... */
+    --color-white-a9: hsla(0, 0%, 100%, 0.09);
+    --color-white-a15: hsla(0, 0%, 100%, 0.15);
+    --color-white-a25: hsla(0, 0%, 100%, 0.25);
+    --color-white-a50: hsla(0, 0%, 100%, 0.5);
+    --color-white-a70: hsla(0, 0%, 100%, 0.7);
+    --color-white-a75: hsla(0, 0%, 100%, 0.75);
+    --color-white-a80: hsla(0, 0%, 100%, 0.8);
+    --color-jet-1: hsl(0, 0%, 20%);
+    --color-jet-2: hsl(0, 0%, 16%);
+
+    --font-recoleta: "Recoleta", serif;
+    --font-gordita: "Gordita", sans-serif;
+}
+
+/* Base Variables that don't need utility classes */
+:root {
+    --gradient-1: linear-gradient(180deg, transparent, var(--color-smokey-black));
+    --gradient-2: linear-gradient(180deg, var(--color-smokey-black) 25%, hsla(0, 0%, 0%, 0.6) 80%);
+}
+
+/* Global Resets matching original style.css */
+html {
+    font-family: var(--font-gordita);
+    scroll-behavior: smooth;
+    /* Note: The original used font-size: 10px to hack rems. 
+     We are keeping Tailwind's default 16px to prevent breaking 
+     standard utility classes, and will use exact px sizes for text in our components. */
+}
+
+body {
+    background-color: var(--color-smokey-black);
+    color: white;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 2.15;
+    overflow-x: hidden;
+}
+
+@media (min-width: 1024px) {
+    body {
+        cursor: none;
+    }
+
+    a,
+    button {
+        cursor: none;
+    }
+}
+
+body.active {
+    overflow: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: white;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--color-jet-2);
+}
+
+/* Focus outline fix */
+:focus-visible {
+    outline-offset: 4px;
+}
+
+/* Initial state for elements with data-reveal */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1000px cubic-bezier(0.17, 0.67, 0.83, 0.67);
+    transition-duration: 800ms;
+}
+
+/* State when the hook adds the class */
+[data-reveal].reveal-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay modifiers for staggered effects */
+[data-reveal="left"] {
+    transform: translateX(-40px);
+}
+
+[data-reveal="right"] {
+    transform: translateX(40px);
+}
